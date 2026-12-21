@@ -1,0 +1,14 @@
+using System.ComponentModel.DataAnnotations;
+using Sequis.Domain.Enums;
+namespace Sequis.Application.DTOs;
+public record RegisterRequest([Required, MinLength(3), MaxLength(50), RegularExpression("^[a-zA-Z0-9._-]+$")] string Username, [Required, MinLength(8), MaxLength(128)] string Password);
+public record LoginRequest([Required] string Username, [Required] string Password);
+public record RefreshRequest([Required] string RefreshToken);
+public record TokenResponse(string AccessToken, string RefreshToken, DateTime ExpiresAt);
+public record UserResponse(Guid Id, string Username);
+public record CreateApplicationRequest([Required, MaxLength(50)] string ApplicationNumber,[Required, MaxLength(200)] string CustomerName,[Required, MaxLength(50)] string ProductCode,[Range(typeof(decimal),"0.01","999999999999")] decimal Premium);
+public record UpdateApplicationRequest([Required, MaxLength(50)] string ApplicationNumber,[Required, MaxLength(200)] string CustomerName,[Required, MaxLength(50)] string ProductCode,[Range(typeof(decimal),"0.01","999999999999")] decimal Premium, ApplicationStatus? Status);
+public record ApplicationDto(Guid Id,string ApplicationNumber,string CustomerName,string ProductCode,decimal Premium,ApplicationStatus Status,DateTime CreatedAt,DateTime UpdatedAt);
+public record PageResult<T>(IReadOnlyList<T> Data,int Page,int PageSize,int TotalCount,int TotalPages);
+public record DashboardSummary(int Total,int Submitted,int Underwriting,int Approved,int Rejected);
+public record ImageDto(Guid Id,string FileName,string ContentType,long FileSize,DateTime CreatedAt,string Url);
